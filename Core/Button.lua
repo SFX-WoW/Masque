@@ -162,6 +162,7 @@ local function Hook_SetItemButtonTexture(Button, Texture)
 	if Button._MSQ_Exit_SetItemButtonTexture then return end
 
 	SetItemButtonTexture(Button)
+	if Texture and Button._MSQ_CFG.Regions.Icon then Button._MSQ_CFG.Regions.Icon:SetTexCoord(Core.GetTexCoords(Button._MSQ_CFG:GetTypeSkin(Button._MSQ_CFG.Skin.Icon).TexCoords)) end
 end
 
 -- Hook to counter action button texture changes.
